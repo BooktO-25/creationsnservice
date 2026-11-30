@@ -138,6 +138,60 @@ footer .logo img{width:100%;display:block}
 @media(max-width:760px){.hero,.est,.contact{grid-template-columns:1fr}.result{position:static}}
 @media(max-width:600px){.why,.steps4,.rooms,.fields{grid-template-columns:1fr}.hero ul{grid-template-columns:1fr}
  .flow{grid-template-columns:1fr}.flow li::after{display:none}form{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.brand b{font-size:22px}}
+/* ===== motion ===== */
+.up{opacity:0;transform:translateY(18px);animation:up .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.scene{animation:sceneIn 1.1s cubic-bezier(.2,.7,.2,1) .15s both;transition:transform .4s ease-out;will-change:transform}
+@keyframes sceneIn{from{opacity:0;transform:scale(.94) translateY(20px)}to{opacity:1;transform:none}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite}
+.flame.f2{animation-duration:1.1s;animation-delay:-.4s}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.92,1.12) rotate(-3deg)}50%{transform:scale(1.05,.94) rotate(2deg)}75%{transform:scale(.96,1.08) rotate(-1deg)}}
+.sun{animation:sun 9s ease-in-out infinite alternate}
+@keyframes sun{from{transform:translateY(6px)}to{transform:translateY(-8px)}}
+.rays{animation:rays 6s ease-in-out infinite alternate}
+@keyframes rays{from{opacity:.12}to{opacity:.3}}
+.dust circle{animation:dust 7s linear infinite;opacity:0}
+.dust circle:nth-child(2n){animation-duration:9s}.dust circle:nth-child(3n){animation-duration:11s}
+.dust circle:nth-child(1){animation-delay:-1s}.dust circle:nth-child(2){animation-delay:-3s}.dust circle:nth-child(3){animation-delay:-5s}.dust circle:nth-child(4){animation-delay:-2s}.dust circle:nth-child(5){animation-delay:-6s}.dust circle:nth-child(6){animation-delay:-4s}.dust circle:nth-child(7){animation-delay:-7s}.dust circle:nth-child(8){animation-delay:-8s}.dust circle:nth-child(9){animation-delay:-2.5s}.dust circle:nth-child(10){animation-delay:-5.5s}
+@keyframes dust{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}80%{opacity:.6}100%{transform:translate(18px,-300px);opacity:0}}
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+/* gold shimmer on primary buttons */
+.btn.gold{position:relative;overflow:hidden}
+.btn.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+/* cards */
+.tile,.room{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.tile:hover,.room:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px #4a1e02}
+.room svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.room{overflow:hidden}.room:hover svg{transform:scale(1.06)}
+.tile svg{transition:transform .4s}.tile:hover svg{transform:rotate(-8deg) scale(1.12)}
+.opts span{transition:background .2s,border-color .2s,transform .15s}
+.opts input:checked+span{animation:pop .3s ease}
+@keyframes pop{50%{transform:scale(1.07)}}
+.add{transition:background .2s,color .2s,transform .15s}.add:active{transform:scale(.95)}
+/* estimate + preview flash */
+.big.bump{animation:bump .45s ease}
+@keyframes bump{40%{transform:scale(1.06);color:#ffe2a0}}
+.bubble.bump{animation:bubble .4s ease}
+@keyframes bubble{40%{transform:translateY(-3px);box-shadow:0 10px 22px -10px #000}}
+/* process line draws in */
+.flow li::after{transform:scaleX(0);transform-origin:left;transition:transform .8s ease var(--d,0s)}
+.flow.in li::after{transform:scaleX(1)}
+.flow li::before{transition:transform .5s cubic-bezier(.3,1.6,.5,1) var(--d,0s)}
+.flow:not(.in) li::before{transform:scale(.4)}
+/* WhatsApp pulse */
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;animation:ping 2.2s cubic-bezier(0,0,.2,1) infinite;z-index:-1}
+@keyframes ping{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(1.7);opacity:0}}
+.wa{transition:transform .2s}.wa:hover{transform:scale(1.08)}
+/* header shadow on scroll */
+header{transition:box-shadow .3s}header.scrolled{box-shadow:0 8px 24px -18px #4a1e02}
+@media(prefers-reduced-motion:reduce){
+ .up,.scene,.rv{animation:none!important;opacity:1!important;transform:none!important;transition:none!important}
+ .flame,.sun,.rays,.dust circle,.btn.gold::after,.wa::before,.glow{animation:none!important}
+ .dust{display:none}.flow li::after{transform:none!important}.flow li::before{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -156,13 +210,13 @@ footer .logo img{width:100%;display:block}
 <section class="band">
  <div class="wrap hero">
   <div>
-   <div class="script">Beautiful homes, made with devotion</div>
-   <h1>Interiors you'll love, delivered without the stress</h1>
-   <p class="lede">From modular kitchens and wardrobes to pooja units and false ceilings — G Creations &amp; Service designs, builds and installs your complete home interior under one roof.</p>
-   <ul><li>Free 3D design</li><li>Transparent, itemised quote</li><li>In-house execution</li><li>After-installation service</li></ul>
-   <div class="cta"><a class="btn gold" href="#plan">Plan my home</a><a class="btn ghost" href="#rooms">See designs</a></div>
+   <div class="script up" style="--d:0s">Beautiful homes, made with devotion</div>
+   <h1 class="up" style="--d:.12s">Interiors you'll love, delivered without the stress</h1>
+   <p class="lede up" style="--d:.24s">From modular kitchens and wardrobes to pooja units and false ceilings — G Creations &amp; Service designs, builds and installs your complete home interior under one roof.</p>
+   <ul class="up" style="--d:.36s"><li>Free 3D design</li><li>Transparent, itemised quote</li><li>In-house execution</li><li>After-installation service</li></ul>
+   <div class="cta up" style="--d:.48s"><a class="btn gold" href="#plan">Plan my home</a><a class="btn ghost" href="#rooms">See designs</a></div>
   </div>
-  <div class="scene" aria-label="Illustration of a finished living room with an arched window and a glowing pooja niche" role="img">
+  <div class="scene" id="scene" aria-label="Illustration of a finished living room with an arched window and a glowing pooja niche" role="img">
    <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
     <defs>
      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6cf"/><stop offset="1" stop-color="#ecd2b0"/></linearGradient>
@@ -182,7 +236,7 @@ footer .logo img{width:100%;display:block}
     <!-- arched window -->
     <path d="M220 330 V150 a90 90 0 0 1 180 0 V330 Z" fill="#8a4a1c"/>
     <path d="M230 322 V152 a80 80 0 0 1 160 0 V322 Z" fill="url(#sky)"/>
-    <circle cx="350" cy="170" r="26" fill="#fff1cf" opacity=".8"/>
+    <circle class="sun" cx="350" cy="170" r="26" fill="#fff1cf" opacity=".8"/>
     <path d="M230 270 q40 -30 80 -6 t80 -10 V322 H230 Z" fill="#e89c52" opacity=".7"/>
     <path d="M310 72 V322 M230 210 H390" stroke="#8a4a1c" stroke-width="6"/>
     <!-- pooja niche -->
@@ -193,10 +247,11 @@ footer .logo img{width:100%;display:block}
      <circle cx="55" cy="78" r="16" fill="none" stroke="url(#gold)" stroke-width="4"/>
      <path d="M48 70 q7 -12 14 0 q-7 6 -14 0z" fill="url(#gold)"/>
      <rect x="28" y="125" width="54" height="8" rx="3" fill="url(#gold)"/>
-     <path d="M47 125 q8 -16 16 0z" fill="#ffcf6b" class="glow"/>
+     <path class="flame" d="M47 125 q8 -16 16 0z" fill="#ffcf6b"/><path class="flame f2" d="M51 125 q4 -9 8 0z" fill="#fff4c4"/>
      <g fill="url(#gold)"><circle cx="20" cy="160" r="3"/><circle cx="35" cy="160" r="3"/><circle cx="55" cy="160" r="3"/><circle cx="75" cy="160" r="3"/><circle cx="90" cy="160" r="3"/></g>
     </g>
     <!-- floor -->
+    <g class="rays" opacity=".22"><path d="M240 170 L120 500 H330 Z" fill="#fff1cf"/><path d="M330 170 L300 500 H470 Z" fill="#fff1cf"/></g>
     <rect y="370" width="600" height="130" fill="url(#floor)"/>
     <g stroke="#6b3812" stroke-width="2" opacity=".5"><path d="M0 410 H600 M0 455 H600"/><path d="M120 370 L80 500 M300 370 V500 M480 370 L520 500"/></g>
     <!-- rug -->
@@ -219,6 +274,9 @@ footer .logo img{width:100%;display:block}
     <g transform="translate(520 300)">
      <path d="M0 70 h44 l-6 50 h-32z" fill="#e9d2b0"/>
      <g fill="#5c7a3a"><ellipse cx="22" cy="40" rx="10" ry="34" transform="rotate(-20 22 40)"/><ellipse cx="22" cy="36" rx="9" ry="38"/><ellipse cx="22" cy="40" rx="10" ry="34" transform="rotate(22 22 40)"/></g>
+    </g>
+    <g class="dust" fill="#ffd27a">
+     <circle cx="120" cy="420" r="2.5"/><circle cx="200" cy="460" r="2"/><circle cx="280" cy="440" r="3"/><circle cx="360" cy="470" r="2"/><circle cx="430" cy="430" r="2.5"/><circle cx="505" cy="455" r="2"/><circle cx="160" cy="480" r="1.8"/><circle cx="470" cy="485" r="1.8"/><circle cx="320" cy="490" r="2.2"/><circle cx="60" cy="470" r="2"/>
     </g>
    </svg>
   </div>
@@ -454,6 +512,32 @@ const m=$('menu'),l=$('links');
 m.addEventListener('click',()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o);});
 l.addEventListener('click',e=>{if(e.target.tagName==='A'){l.classList.remove('open');m.setAttribute('aria-expanded',false);}});
 $('yr').textContent=new Date().getFullYear();
+
+/* ===== motion ===== */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// scroll reveal: headings, ledes, cards, panels
+const targets=document.querySelectorAll('main .band:not(:first-child) h2, main .band:not(:first-child) .lede, .why .tile, .steps4 .tile, .panel, .result, .faq details, .info > div');
+targets.forEach(el=>{el.classList.add('rv');const sib=[...el.parentElement.children].filter(c=>c.matches('.tile,details,.info > div'));const i=sib.indexOf(el);if(i>0)el.style.setProperty('--d',(i*0.08)+'s');});
+const flowEl=$('flow');[...flowEl.children].forEach((li,i)=>li.style.setProperty('--d',(i*0.15)+'s'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+targets.forEach(el=>io.observe(el));io.observe(flowEl);
+// room cards reveal (re-rendered on filter) — stagger each render
+const revealRooms=()=>{[...$('roomgrid').children].forEach((c,i)=>{c.classList.add('rv');c.style.setProperty('--d',(i%3*0.08)+'s');io.observe(c);});};
+new MutationObserver(revealRooms).observe($('roomgrid'),{childList:true});revealRooms();
+// estimate + message bump on change
+let lastRange='';const rangeEl=$('range'),prevEl=$('preview');
+$('planform').addEventListener('change',()=>{if(reduce)return;if(rangeEl.textContent!==lastRange){lastRange=rangeEl.textContent;rangeEl.classList.remove('bump');void rangeEl.offsetWidth;rangeEl.classList.add('bump');}prevEl.classList.remove('bump');void prevEl.offsetWidth;prevEl.classList.add('bump');});
+// hero scene gentle tilt following the pointer (desktop only)
+const sc=$('scene');
+if(!reduce&&matchMedia('(hover:hover)').matches){
+ sc.addEventListener('animationend',()=>{sc.style.animation='none';},{once:true});
+ sc.addEventListener('pointermove',e=>{const r=sc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sc.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg) scale(1.01)`;});
+ sc.addEventListener('pointerleave',()=>{sc.style.transform='';});
+}
+// header shadow once scrolled
+const hd=document.querySelector('header');
+addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>10),{passive:true});
+
 }
 </script>
 </body>
