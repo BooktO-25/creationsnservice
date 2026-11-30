@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G Creations &amp; Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, auspicious, premium-but-approachable; a family interiors studio.
+   IDEA: a finished room revealed — the page behaves like a designer's presentation board.
+   PICTURE: layered living-room scene with arched window, pooja niche glow, sofa and lamp.
+   COLOUR and TYPE: logo gold #C27211 + logo brown #823500 on warm ivory; Marcellus titles, Jost body, Great Vibes for one flourish.
+   LAYOUT: HomeLane flow — nav, hero+lead, why-us, rooms, WhatsApp plan builder, design session, 6-step process, FAQ, contact, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf3,#1a110b);--bg2:light-dark(#f6ead9,#24170e);--card:light-dark(#ffffff,#2c1d12);
+--ink:light-dark(#2b1608,#f5e9da);--mute:light-dark(#6e5440,#c9b49d);--line:light-dark(#ead8c1,#3d2a1b);
+--brown:light-dark(#823500,#e0a46a);--gold:#c27211;--gold2:#e2a43a;--deep:#4a1e02}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em;color:var(--brown)}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+.lede{color:var(--mute);max-width:62ch;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:600 15px Jost,sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2b1405;box-shadow:0 6px 18px -8px #c27211}
+.btn.ghost{background:transparent;color:var(--brown);border:1.5px solid var(--brown)}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:44px;width:auto}
+.brand b{font:400 26px/1 "Great Vibes",cursive;color:var(--brown)}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--brown)}
+.menu{display:none;margin-left:auto;background:none;border:1.5px solid var(--line);border-radius:10px;width:44px;height:44px;color:var(--ink);font-size:20px;cursor:pointer}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .script{font:400 clamp(28px,3vw,38px)/1 "Great Vibes",cursive;color:var(--gold);margin-bottom:10px}
+.hero ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-weight:500}
+.hero li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:9px;vertical-align:2px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.scene{border-radius:28px;overflow:hidden;aspect-ratio:6/5;box-shadow:0 30px 60px -30px #4a1e02}
+.scene svg{display:block;width:100%;height:100%}
+.glow{animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.tile svg{width:42px;height:42px;margin-bottom:12px}
+.tile p{color:var(--mute);margin:0;font-size:15px}
+/* rooms */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--brown);border-color:var(--brown);color:var(--bg)}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.room svg{display:block;width:100%;aspect-ratio:4/3}
+.room div{padding:16px 20px 20px}.room p{color:var(--mute);font-size:15px;margin:0}
+/* estimator */
+.est{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;margin-top:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.q{margin-bottom:22px}.q>span{display:block;font-weight:600;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;font-weight:500}
+.opts input:checked+span{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--brown)}
+.opts input:focus-visible+span{outline:3px solid var(--gold2);outline-offset:2px}
+.result{background:linear-gradient(160deg,#5a2604,#2b1405);color:#fbefe0;border-radius:24px;padding:clamp(24px,3vw,36px);position:sticky;top:96px}
+.result small{color:#e5c79f;font-size:14px}
+.big{font:400 clamp(34px,4.4vw,50px)/1.05 Marcellus,serif;color:#f3c26b;margin:8px 0 6px;white-space:nowrap}
+.result ul{padding-left:18px;color:#e9d6bd;font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.result .note{color:#cdb08c}
+.hint{font-weight:400;font-style:normal;color:var(--mute);font-size:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields .full{grid-column:1/-1}
+.bubble-head{margin-top:18px;font-size:14px;color:#e5c79f}
+.bubble{margin:8px 0 14px;background:#dcf8c6;color:#1c2a17;border-radius:14px 14px 4px 14px;padding:14px 16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;max-height:300px;overflow:auto;box-shadow:0 6px 16px -10px #000}
+.wa-btn{width:100%;background:#25d366;color:#fff;font-size:16px;min-height:52px}
+.err{color:#ffb3a1;font-size:14px;margin:0 0 8px}.err:empty{display:none}
+.fallback[hidden]{display:none}
+.fallback{display:block;text-align:center;margin-top:10px;color:#f3c26b;font-size:14px}
+.add{margin-top:12px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--brown);font:600 14px Jost,sans-serif;cursor:pointer}
+.add[aria-pressed=true]{background:var(--gold);color:#2b1405}
+.cta-card h3{font-size:24px}
+/* session + process */
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.steps4 .tile b{display:block;font:400 20px Marcellus,serif;color:var(--brown);margin-bottom:6px}
+.flow{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;counter-reset:s}
+.flow li{counter-increment:s;position:relative;padding-top:58px}
+.flow li::before{content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--brown);color:var(--bg);font:400 20px Marcellus,serif}
+.flow li::after{content:"";position:absolute;top:22px;left:52px;right:-8px;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 12px)}
+.flow li:last-child::after{display:none}
+.flow b{display:block;font-weight:600;margin-bottom:4px}
+.flow span{color:var(--mute);font-size:14.5px}
+/* faq */
+.faq{max-width:860px;margin-top:24px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:52px;font-weight:600;font-size:17px}
+summary::after{content:"+";font:400 26px Marcellus,serif;color:var(--gold);flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:0 0 14px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.info{display:grid;gap:14px;margin-top:20px}
+.info div{display:flex;gap:12px;align-items:flex-start}
+.info svg{width:22px;height:22px;flex:none;margin-top:3px;color:var(--gold)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .full{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-weight:500;font-size:15px}
+input.t,select,textarea{font:16px Jost,sans-serif;padding:12px 14px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}
+.ok{display:none;grid-column:1/-1;background:color-mix(in srgb,var(--gold) 15%,transparent);border-radius:12px;padding:14px;color:var(--brown);font-weight:500}
+/* footer */
+footer{background:#2b1405;color:#e9d6bd;padding:48px max(5vw,16px) 28px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;max-width:1240px;margin:0 auto}
+footer h3{color:#f3c26b;font-size:18px}footer a{display:block;text-decoration:none;color:#d8bf9f;margin-bottom:6px}
+footer .logo{background:#fffaf3;border-radius:16px;padding:12px;max-width:240px}
+footer .logo img{width:100%;display:block}
+.copy{max-width:1240px;margin:28px auto 0;padding-top:18px;border-top:1px solid #4a2a12;font-size:13px;color:#b89b78}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px -6px #0006}
+.wa svg{width:30px;height:30px}
+@media(max-width:980px){.links{display:none}.menu{display:block}.nav .btn{display:none}
+ .links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:16px max(5vw,16px);border-bottom:1px solid var(--line);gap:4px}
+ .links.open a{min-height:44px;display:flex;align-items:center}
+ .why,.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.flow li:nth-child(3)::after{display:none}
+ .foot{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero,.est,.contact{grid-template-columns:1fr}.result{position:static}}
+@media(max-width:600px){.why,.steps4,.rooms,.fields{grid-template-columns:1fr}.hero ul{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr}.flow li::after{display:none}form{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.brand b{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+ <nav class="nav" aria-label="Main">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt=""><b>Creations &amp; Service</b></a>
+  <div class="links" id="links">
+   <a href="#rooms">Designs</a><a href="#plan">Plan your home</a><a href="#process">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn gold" href="#plan">Get free estimate</a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+ </nav>
+</header>
+
+<main id="top">
+<section class="band">
+ <div class="wrap hero">
+  <div>
+   <div class="script">Beautiful homes, made with devotion</div>
+   <h1>Interiors you'll love, delivered without the stress</h1>
+   <p class="lede">From modular kitchens and wardrobes to pooja units and false ceilings — G Creations &amp; Service designs, builds and installs your complete home interior under one roof.</p>
+   <ul><li>Free 3D design</li><li>Transparent, itemised quote</li><li>In-house execution</li><li>After-installation service</li></ul>
+   <div class="cta"><a class="btn gold" href="#plan">Plan my home</a><a class="btn ghost" href="#rooms">See designs</a></div>
+  </div>
+  <div class="scene" aria-label="Illustration of a finished living room with an arched window and a glowing pooja niche" role="img">
+   <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
+    <defs>
+     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6cf"/><stop offset="1" stop-color="#ecd2b0"/></linearGradient>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#f6b56a"/></linearGradient>
+     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9763f"/><stop offset="1" stop-color="#7e4419"/></linearGradient>
+     <radialGradient id="lampg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0bf5a"/><stop offset="1" stop-color="#b8650d"/></linearGradient>
+    </defs>
+    <rect width="600" height="500" fill="url(#wall)"/>
+    <!-- ceiling cove -->
+    <rect width="600" height="34" fill="#e9cfac"/><rect y="34" width="600" height="4" fill="#ffe2a8" opacity=".9"/>
+    <!-- fluted wall panel -->
+    <g opacity=".55">
+     <rect x="20" y="70" width="150" height="300" rx="4" fill="#d9b48a"/>
+     <g fill="#c99c6c"><rect x="32" y="70" width="6" height="300"/><rect x="52" y="70" width="6" height="300"/><rect x="72" y="70" width="6" height="300"/><rect x="92" y="70" width="6" height="300"/><rect x="112" y="70" width="6" height="300"/><rect x="132" y="70" width="6" height="300"/><rect x="152" y="70" width="6" height="300"/></g>
+    </g>
+    <!-- arched window -->
+    <path d="M220 330 V150 a90 90 0 0 1 180 0 V330 Z" fill="#8a4a1c"/>
+    <path d="M230 322 V152 a80 80 0 0 1 160 0 V322 Z" fill="url(#sky)"/>
+    <circle cx="350" cy="170" r="26" fill="#fff1cf" opacity=".8"/>
+    <path d="M230 270 q40 -30 80 -6 t80 -10 V322 H230 Z" fill="#e89c52" opacity=".7"/>
+    <path d="M310 72 V322 M230 210 H390" stroke="#8a4a1c" stroke-width="6"/>
+    <!-- pooja niche -->
+    <g transform="translate(450 110)">
+     <path d="M0 170 V50 a55 55 0 0 1 110 0 V170 Z" fill="#6b3410"/>
+     <path d="M10 165 V54 a45 45 0 0 1 90 0 V165 Z" fill="#3a1a06"/>
+     <ellipse class="glow" cx="55" cy="105" rx="60" ry="70" fill="url(#lampg)"/>
+     <circle cx="55" cy="78" r="16" fill="none" stroke="url(#gold)" stroke-width="4"/>
+     <path d="M48 70 q7 -12 14 0 q-7 6 -14 0z" fill="url(#gold)"/>
+     <rect x="28" y="125" width="54" height="8" rx="3" fill="url(#gold)"/>
+     <path d="M47 125 q8 -16 16 0z" fill="#ffcf6b" class="glow"/>
+     <g fill="url(#gold)"><circle cx="20" cy="160" r="3"/><circle cx="35" cy="160" r="3"/><circle cx="55" cy="160" r="3"/><circle cx="75" cy="160" r="3"/><circle cx="90" cy="160" r="3"/></g>
+    </g>
+    <!-- floor -->
+    <rect y="370" width="600" height="130" fill="url(#floor)"/>
+    <g stroke="#6b3812" stroke-width="2" opacity=".5"><path d="M0 410 H600 M0 455 H600"/><path d="M120 370 L80 500 M300 370 V500 M480 370 L520 500"/></g>
+    <!-- rug -->
+    <ellipse cx="300" cy="440" rx="210" ry="38" fill="#f1dcc0"/><ellipse cx="300" cy="440" rx="180" ry="28" fill="none" stroke="#c27211" stroke-width="3" opacity=".6"/>
+    <!-- lamp -->
+    <ellipse cx="88" cy="190" rx="70" ry="70" fill="url(#lampg)" class="glow"/>
+    <path d="M60 170 h56 l-12 -40 h-32 z" fill="#f3d7a8"/><rect x="86" y="170" width="4" height="200" fill="#5a2a0a"/><ellipse cx="88" cy="372" rx="26" ry="6" fill="#5a2a0a"/>
+    <!-- sofa -->
+    <g>
+     <ellipse cx="300" cy="420" rx="200" ry="14" fill="#3a1a06" opacity=".35"/>
+     <rect x="120" y="300" width="360" height="70" rx="22" fill="#a0521c"/>
+     <rect x="135" y="290" width="330" height="62" rx="20" fill="#c06a2a"/>
+     <rect x="100" y="330" width="60" height="78" rx="20" fill="#8e4614"/><rect x="440" y="330" width="60" height="78" rx="20" fill="#8e4614"/>
+     <rect x="150" y="350" width="300" height="50" rx="14" fill="#b65f22"/>
+     <rect x="150" y="350" width="300" height="8" rx="4" fill="#d98a48" opacity=".6"/>
+     <rect x="180" y="300" width="70" height="52" rx="14" fill="#f2c27a"/><rect x="350" y="300" width="70" height="52" rx="14" fill="#e9d2b0"/>
+     <rect x="128" y="404" width="10" height="16" fill="#3a1a06"/><rect x="462" y="404" width="10" height="16" fill="#3a1a06"/>
+    </g>
+    <!-- plant -->
+    <g transform="translate(520 300)">
+     <path d="M0 70 h44 l-6 50 h-32z" fill="#e9d2b0"/>
+     <g fill="#5c7a3a"><ellipse cx="22" cy="40" rx="10" ry="34" transform="rotate(-20 22 40)"/><ellipse cx="22" cy="36" rx="9" ry="38"/><ellipse cx="22" cy="40" rx="10" ry="34" transform="rotate(22 22 40)"/></g>
+    </g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Why homeowners choose us</h2>
+  <p class="lede">One team from first sketch to final handover, so you never chase a carpenter, painter and electrician separately.</p>
+  <div class="why" id="why"></div>
+ </div>
+</section>
+
+<section class="band" id="rooms">
+ <div class="wrap">
+  <h2>Designs for every corner of your home</h2>
+  <p class="lede">Pick a space to see what we build. Every design is customised to your floor plan, budget and Vastu preferences.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="rooms" id="roomgrid"></div>
+ </div>
+</section>
+
+<section class="band alt" id="plan">
+ <div class="wrap">
+  <h2>Plan your home &amp; send it to us on WhatsApp</h2>
+  <p class="lede">Tap your preferences below. We turn them into a ready-to-send WhatsApp message with an instant budget estimate — just press send and our designer takes it from there.</p>
+  <form class="est" id="planform" novalidate>
+   <div class="panel">
+    <div class="q"><span>1. Home type</span><div class="opts" id="o-size"></div></div>
+    <div class="q"><span>2. Which spaces do you need? <em class="hint">(pick all that apply)</em></span><div class="opts" id="o-scope"></div></div>
+    <div class="q"><span>3. Finish level</span><div class="opts" id="o-tier"></div></div>
+    <div class="q"><span>4. Style you like</span><div class="opts" id="o-style"></div></div>
+    <div class="q"><span>5. When do you need it?</span><div class="opts" id="o-when"></div></div>
+    <div class="q" style="margin:0"><span>6. Your details</span>
+     <div class="fields">
+      <label class="f">Name<input class="t" id="nm" autocomplete="name" placeholder="Your name"></label>
+      <label class="f">Mobile number<input class="t" id="ph" inputmode="tel" autocomplete="tel" placeholder="10-digit number"></label>
+      <label class="f full">Area / City<input class="t" id="area" autocomplete="address-level2" placeholder="e.g. Magunta Layout, Nellore"></label>
+      <label class="f full">Anything else? <span class="hint">(optional)</span><textarea id="msg" placeholder="e.g. prefer warm wood finishes, need a study corner"></textarea></label>
+     </div>
+    </div>
+   </div>
+   <div class="result" aria-live="polite">
+    <small>Estimated budget</small>
+    <div class="big" id="range">—</div>
+    <small id="sub"></small>
+    <div class="bubble-head">Your WhatsApp message</div>
+    <div class="bubble" id="preview"></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn wa-btn" type="submit"><svg viewBox="0 0 32 32" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.8 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg>Send on WhatsApp</button>
+    <a class="fallback" id="fallback" href="#" hidden>WhatsApp didn't open? Tap here</a>
+    <p class="note">Indicative estimate only — final quote after site visit.</p>
+   </div>
+  </form>
+ </div>
+</section>
+
+
+<section class="band">
+ <div class="wrap">
+  <h2>What happens in a free design session?</h2>
+  <div class="steps4" id="session"></div>
+ </div>
+</section>
+
+<section class="band alt" id="process">
+ <div class="wrap">
+  <h2>From design to move-in, in six simple steps</h2>
+  <p class="lede">Clear milestones, and you only pay as each stage is completed.</p>
+  <ol class="flow" id="flow"></ol>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap">
+  <h2>Frequently asked questions</h2>
+  <div class="faq" id="faqs"></div>
+ </div>
+</section>
+
+<section class="band alt" id="contact">
+ <div class="wrap contact">
+  <div>
+   <h2>Visit or reach us</h2>
+   <p class="lede">Visit our studio, call us, or send your plan on WhatsApp — whichever is easiest for you.</p>
+   <div class="info">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><b>Call us</b><br>+91 98765 43210</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg><span><b>Email</b><br>hello@gcreations.in</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><b>Visit our studio</b><br>Studio address, City, Andhra Pradesh</span></div>
+   </div>
+   <p class="note">Phone, email and address are sample details for this draft.</p>
+  </div>
+  <div class="panel cta-card">
+   <h3>Prefer to talk first?</h3>
+   <p class="lede" style="font-size:16px">Plan your home above and send it in one tap, or message us directly — we usually reply within a few hours.</p>
+   <div class="cta"><a class="btn gold" href="#plan">Plan my home</a><a class="btn ghost" id="wa-direct" href="#">Chat on WhatsApp</a></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="foot">
+  <div><div class="logo"><img src="assets/logo.png" alt="G Creations &amp; Service"></div><p style="margin-top:14px;font-size:15px">Complete home interiors — designed, built and installed with care.</p></div>
+  <div><h3>Designs</h3><a href="#rooms">Modular kitchens</a><a href="#rooms">Wardrobes</a><a href="#rooms">Living rooms</a><a href="#rooms">Pooja units</a></div>
+  <div><h3>Company</h3><a href="#process">How it works</a><a href="#plan">Plan your home</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+  <div><h3>Follow us</h3><a href="https://www.instagram.com/">Instagram</a><a href="https://www.facebook.com/">Facebook</a><a href="https://www.youtube.com/">YouTube</a></div>
+ </div>
+ <div class="copy">© <span id="yr"></span> G Creations &amp; Service. All rights reserved.</div>
+</footer>
+<a class="wa" id="wa-float" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a>
+
+<script>
+{
+/* ===== CONFIG: business WhatsApp number (country code + number, no + or spaces) ===== */
+const WA_NUMBER='919876543210';
+const BUSINESS='G Creations & Service';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#c27211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+const why=[
+ [ico('<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>'),'Free 3D designs','See your home in 3D before a single panel is cut, and change it until it feels right.'],
+ [ico('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),'No hidden costs','An itemised quote listing materials, hardware and labour, so the price you agree is the price you pay.'],
+ [ico('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/>'),'One team, end to end','Design, carpentry, electrical, painting and false ceiling handled by our own supervised crew.'],
+ [ico('<path d="M12 2l3 6 6 .9-4.5 4.4 1 6.2L12 16.6 6.5 19.5l1-6.2L3 8.9 9 8z"/>'),'Service after handover','A dedicated contact for alignment, hinge and fitting adjustments after you move in.']
+];
+$('why').innerHTML=why.map(([i,t,d])=>`<div class="tile">${i}<h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* room illustrations */
+const base=(inner,wall='#f4e2c8')=>`<svg viewBox="0 0 400 300" role="img"><rect width="400" height="300" fill="${wall}"/><rect y="230" width="400" height="70" fill="#b8763f"/><path d="M0 262H400" stroke="#8a4f22" stroke-width="2" opacity=".5"/>${inner}</svg>`;
+const art={
+ kitchen:base(`<rect x="40" y="40" width="320" height="70" rx="6" fill="#7e3d10"/><g fill="#9a5222"><rect x="48" y="48" width="72" height="54" rx="4"/><rect x="128" y="48" width="72" height="54" rx="4"/><rect x="208" y="48" width="72" height="54" rx="4"/><rect x="288" y="48" width="64" height="54" rx="4"/></g><rect x="40" y="150" width="320" height="10" fill="#e8d7bd"/><rect x="40" y="160" width="320" height="72" fill="#5a2a0a"/><g fill="#7a3c12"><rect x="48" y="168" width="96" height="56" rx="4"/><rect x="152" y="168" width="96" height="56" rx="4"/><rect x="256" y="168" width="96" height="56" rx="4"/></g><g stroke="#f0bf5a" stroke-width="3"><path d="M84 196h24M188 196h24M292 196h24"/></g><rect x="230" y="120" width="70" height="30" rx="4" fill="#2b1405"/><circle cx="250" cy="146" r="6" fill="#c27211"/><circle cx="280" cy="146" r="6" fill="#c27211"/>`),
+ wardrobe:base(`<rect x="70" y="30" width="260" height="200" rx="6" fill="#6b3410"/><g fill="#a2602c"><rect x="80" y="40" width="58" height="182" rx="4"/><rect x="144" y="40" width="58" height="182" rx="4"/></g><rect x="208" y="40" width="112" height="182" rx="4" fill="#e9dccb"/><path d="M214 46h100v170H214z" fill="#cfe3ea" opacity=".6"/><g stroke="#f0bf5a" stroke-width="4" stroke-linecap="round"><path d="M132 110v30M150 110v30"/></g>`),
+ living:base(`<rect x="60" y="40" width="280" height="130" rx="6" fill="#d9b48a"/><rect x="130" y="62" width="140" height="80" rx="4" fill="#2b1405"/><rect x="80" y="180" width="240" height="40" rx="6" fill="#6b3410"/><g fill="#9a5222"><rect x="90" y="188" width="70" height="24" rx="3"/><rect x="240" y="188" width="70" height="24" rx="3"/></g><path d="M60 40h18v130H60zM322 40h18v130h-18z" fill="#c99c6c"/>`),
+ bedroom:base(`<rect x="90" y="70" width="220" height="90" rx="12" fill="#8e4614"/><rect x="80" y="150" width="240" height="70" rx="10" fill="#f3e3cc"/><rect x="80" y="150" width="240" height="22" rx="10" fill="#e3c39a"/><rect x="110" y="128" width="70" height="30" rx="10" fill="#fff"/><rect x="220" y="128" width="70" height="30" rx="10" fill="#fff"/><rect x="30" y="170" width="40" height="50" rx="4" fill="#6b3410"/><ellipse cx="50" cy="140" rx="16" ry="20" fill="#ffd27a" opacity=".8"/>`,'#efdcc6'),
+ pooja:base(`<path d="M140 230V100a60 60 0 0 1 120 0v130z" fill="#6b3410"/><path d="M152 222V104a48 48 0 0 1 96 0v118z" fill="#3a1a06"/><ellipse cx="200" cy="150" rx="60" ry="70" fill="#ffd27a" opacity=".35"/><circle cx="200" cy="120" r="18" fill="none" stroke="#f0bf5a" stroke-width="4"/><rect x="170" y="180" width="60" height="8" rx="3" fill="#f0bf5a"/><path d="M192 180q8-18 16 0z" fill="#ffcf6b"/><g fill="#c27211"><circle cx="110" cy="70" r="5"/><circle cx="290" cy="70" r="5"/></g>`,'#f6e4cc'),
+ ceiling:base(`<rect width="400" height="60" fill="#efe0cb"/><rect x="60" y="30" width="280" height="60" rx="6" fill="#fff6e8"/><rect x="60" y="86" width="280" height="4" fill="#ffd27a"/><g fill="#fff3c9"><circle cx="110" cy="60" r="6"/><circle cx="170" cy="60" r="6"/><circle cx="230" cy="60" r="6"/><circle cx="290" cy="60" r="6"/></g><path d="M200 90v40" stroke="#5a2a0a" stroke-width="2"/><path d="M180 130h40l-8 20h-24z" fill="#c27211"/><ellipse cx="200" cy="180" rx="90" ry="40" fill="#ffd27a" opacity=".25"/>`,'#f2e1cb')
+};
+const rooms=[
+ {k:'kitchen',s:'kit',c:'Kitchen',t:'Modular kitchens',d:'L-shape, U-shape, parallel and island layouts with soft-close hardware.'},
+ {k:'wardrobe',s:'ward',c:'Bedroom',t:'Wardrobes',d:'Sliding and hinged wardrobes, lofts and walk-ins with smart internals.'},
+ {k:'living',s:'tv',c:'Living',t:'TV units & living rooms',d:'Wall panels, TV units, crockery units and shoe racks styled together.'},
+ {k:'bedroom',s:'bed',c:'Bedroom',t:'Master & kids’ bedrooms',d:'Beds with storage, study tables, dressers and headboard panelling.'},
+ {k:'pooja',s:'pooja',c:'Pooja',t:'Pooja units',d:'Traditional and modern mandir units with backlit jaali and brass accents.'},
+ {k:'ceiling',s:'ceil',c:'Living',t:'False ceiling & lighting',d:'Gypsum and POP ceilings with cove lighting and profile lights.'}
+];
+const cats=['All','Kitchen','Bedroom','Living','Pooja'];
+let cat='All';
+const drawRooms=()=>{
+ $('tabs').innerHTML=cats.map(c=>`<button class="tab" role="tab" aria-selected="${c===cat}" data-c="${c}">${c}</button>`).join('');
+ const on=new Set([...document.querySelectorAll('[name=scope]:checked')].map(i=>i.value));
+ $('roomgrid').innerHTML=rooms.filter(r=>cat==='All'||r.c===cat).map(r=>`<article class="room">${art[r.k]}<div><h3>${r.t}</h3><p>${r.d}</p><button type="button" class="add" data-s="${r.s}" aria-pressed="${on.has(r.s)}">${on.has(r.s)?'✓ Added to my plan':'+ Add to my plan'}</button></div></article>`).join('');
+};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cat=b.dataset.c;drawRooms();}});
+$('roomgrid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const cb=document.querySelector(`[name=scope][value="${b.dataset.s}"]`);if(cb){cb.checked=!cb.checked;update();drawRooms();}});
+
+/* plan builder — sample rates (₹) */
+const sizes=[['1bhk','1 BHK',1],['2bhk','2 BHK',1.45],['3bhk','3 BHK',1.95],['villa','Villa / Independent house',2.8],['office','Office / Shop',1.6]];
+const scope=[['kit','Modular kitchen',180000,true],['ward','Wardrobes',110000,true],['tv','TV & living units',60000,false],['bed','Bed & study units',70000,false],['ceil','False ceiling',55000,false],['pooja','Pooja unit',35000,false],['paint','Painting',40000,false],['elec','Electrical & lighting',45000,false]];
+const tiers=[['ess','Essential',.85],['pre','Premium',1],['lux','Luxe',1.45]];
+const styles=[['Modern'],['Traditional'],['Minimal'],['Luxury'],['Not sure yet']];
+const whens=[['Immediately'],['Within 1 month'],['1–3 months'],['3–6 months'],['Just exploring']];
+const radios=(id,name,arr,def)=>$(id).innerHTML=arr.map((a,i)=>`<label><input type="radio" name="${name}" value="${esc(a[0])}" ${i===def?'checked':''}><span>${esc(a[1]||a[0])}</span></label>`).join('');
+radios('o-size','size',sizes,1);radios('o-tier','tier',tiers,1);radios('o-style','style',styles,0);radios('o-when','when',whens,2);
+$('o-scope').innerHTML=scope.map(([v,l,,on])=>`<label><input type="checkbox" name="scope" value="${v}" ${on?'checked':''}><span>${l}</span></label>`).join('');
+const inr=n=>'₹'+(n>=100000?(n/100000).toFixed(1).replace(/\.0$/,'')+' L':Math.round(n/1000)+'K');
+const val=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value;
+let est='';
+const buildMsg=()=>{
+ const sz=sizes.find(s=>s[0]===val('size')),tr=tiers.find(t=>t[0]===val('tier'));
+ const picked=[...document.querySelectorAll('[name=scope]:checked')].map(i=>scope.find(s=>s[0]===i.value));
+ if(picked.length){const mid=picked.reduce((a,s)=>a+s[2]*(s[0]==='kit'?Math.min(sz[2],1.4):sz[2]),0)*tr[2];est=`${inr(mid*.9)} – ${inr(mid*1.15)}`;}else est='';
+ const nm=$('nm').value.trim(),ph=$('ph').value.trim(),area=$('area').value.trim(),note=$('msg').value.trim();
+ const L=[`Hello ${BUSINESS}! 👋`,`I'd like a free interior design consultation.`,``,
+  `🏠 Home: ${sz[1]}`,
+  `🛠 Spaces: ${picked.length?picked.map(p=>p[1]).join(', '):'—'}`,
+  `✨ Finish: ${tr[1]}`,
+  `🎨 Style: ${val('style')}`,
+  `📅 Timeline: ${val('when')}`];
+ if(est)L.push(`💰 Website estimate: ${est}`);
+ if(area)L.push(`📍 Location: ${area}`);
+ if(note)L.push(``,`📝 ${note}`);
+ L.push(``,`Name: ${nm||'—'}`,`Mobile: ${ph||'—'}`);
+ return L.join('\n');
+};
+const update=()=>{
+ $('range').textContent=est||'Pick a space';
+ const t=buildMsg();
+ $('range').textContent=est||'Pick a space';
+ $('sub').textContent=est?`${sizes.find(s=>s[0]===val('size'))[1]} · ${tiers.find(t=>t[0]===val('tier'))[1]} finish`:'Select at least one space.';
+ $('preview').textContent=t;
+};
+const waURL=t=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
+$('planform').addEventListener('input',()=>{update();if(document.activeElement&&document.activeElement.name==='scope')drawRooms();});
+$('planform').addEventListener('change',()=>{update();drawRooms();});
+$('planform').addEventListener('submit',e=>{
+ e.preventDefault();
+ const nm=$('nm').value.trim(),ph=$('ph').value.replace(/[\s-]/g,'');
+ const picked=document.querySelectorAll('[name=scope]:checked').length;
+ const err=[];
+ if(!picked)err.push('pick at least one space');
+ if(!nm)err.push('enter your name');
+ if(!/^(\+?91)?[6-9]\d{9}$/.test(ph))err.push('enter a valid 10-digit mobile number');
+ if(err.length){$('err').textContent='Please '+err.join(', ')+'.';(!nm?$('nm'):!picked?$('o-scope').querySelector('input'):$('ph')).focus();return;}
+ $('err').textContent='';
+ const url=waURL(buildMsg());
+ const fb=$('fallback');fb.href=url;fb.hidden=false;
+ window.location.href=url;
+});
+const hello=waURL(`Hello ${BUSINESS}! I'd like to know more about your interior design services.`);
+$('wa-float').href=hello;$('wa-direct').href=hello;
+drawRooms();update();
+
+const session=[['Meet your designer','Share your floor plan, family needs and style you like.'],['See materials up close','Touch and compare laminates, finishes and hardware.'],['Get free 3D designs','Walk through your future home before work begins.'],['Receive your quote','An itemised quote with no hidden charges.']];
+$('session').innerHTML=session.map(([t,d])=>`<div class="tile"><b>${t}</b><p>${d}</p></div>`).join('');
+
+const flow=[['Site visit & measurement','Designer visits and measures every room.'],['Book your project','Pay a 10% booking amount.'],['Finalise 3D design','Lock designs and materials; 40% to start production.'],['Production','Units are manufactured to your exact measurements.'],['Installation','Our crew installs; 45% on delivery of material.'],['Handover','Final check together; balance 5% on handover.']];
+$('flow').innerHTML=flow.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
+
+const faqs=[
+ ['How do I get started?','Book a free design session using the form or WhatsApp. Our designer will visit, measure and understand your requirements.'],
+ ['How long does a complete home interior take?','Most 2–3 BHK homes are completed in 45–60 days after the design is finalised, depending on scope and site readiness.'],
+ ['Do you follow Vastu?','Yes. We plan kitchen placement, pooja units and storage keeping your Vastu preferences in mind.'],
+ ['Can I customise sizes, colours and finishes?','Everything is made to measure. Choose from laminates, acrylic, PU, veneer and a range of hardware options.'],
+ ['Do you take renovation projects?','Yes — from a single kitchen makeover to a full home refresh, including false ceiling, painting and electrical work.'],
+ ['What happens if something needs fixing after handover?','Contact us and our service team will schedule a visit for adjustments and repairs.']
+];
+$('faqs').innerHTML=faqs.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const m=$('menu'),l=$('links');
+m.addEventListener('click',()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o);});
+l.addEventListener('click',e=>{if(e.target.tagName==='A'){l.classList.remove('open');m.setAttribute('aria-expanded',false);}});
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
