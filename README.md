@@ -15,5 +15,8 @@ Customers pick their home type, spaces, finish, style and timeline in **Plan you
 3. Sample prices in `scope` / `tiers` (plan builder) and payment percentages in `flow`.
 4. Social links in the footer.
 
-## Deploy (GitHub Pages)
+## Live site
+**Vercel:** https://creationsnservice.vercel.app — auto-deploys on every push to `main` (Vercel project `creationsnservice`, team `spaceq1`). Pull requests / other branches get preview URLs.
+
+## Deploy (GitHub Pages, optional)
 Settings → Pages → Source: *Deploy from a branch* → `main` / root. Add a `CNAME` file for a custom domain.
