@@ -9,7 +9,7 @@
 <style>
 /* VOICE: warm, auspicious, premium-but-approachable; a family interiors studio.
    IDEA: a finished room revealed — the page behaves like a designer's presentation board.
-   PICTURE: layered living-room scene with arched window, pooja niche glow, sofa and lamp.
+   PICTURE: real interior photos (Pexels, free licence) in hero and room cards.
    COLOUR and TYPE: logo gold #C27211 + logo brown #823500 on warm ivory; Marcellus titles, Jost body, Great Vibes for one flourish.
    LAYOUT: HomeLane flow — nav, hero+lead, why-us, rooms, WhatsApp plan builder, design session, 6-step process, FAQ, contact, footer. */
 :root{color-scheme:light dark;
@@ -48,7 +48,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .hero li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:9px;vertical-align:2px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .scene{border-radius:28px;overflow:hidden;aspect-ratio:6/5;box-shadow:0 30px 60px -30px #4a1e02}
-.scene svg{display:block;width:100%;height:100%}
+.scene img{display:block;width:100%;height:100%;object-fit:cover}
 .glow{animation:glow 4s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.55}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.glow{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
@@ -63,7 +63,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .tab[aria-selected=true]{background:var(--brown);border-color:var(--brown);color:var(--bg)}
 .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .room{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.room svg{display:block;width:100%;aspect-ratio:4/3}
+.room img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#ecd2b0}
 .room div{padding:16px 20px 20px}.room p{color:var(--mute);font-size:15px;margin:0}
 /* estimator */
 .est{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;margin-top:28px;align-items:start}
@@ -170,8 +170,8 @@ footer a.soc{display:flex;align-items:center;gap:8px}footer a.soc svg{width:18px
 /* cards */
 .tile,.room{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .tile:hover,.room:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px #4a1e02}
-.room svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.room{overflow:hidden}.room:hover svg{transform:scale(1.06)}
+.room img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.room{overflow:hidden}.room:hover img{transform:scale(1.06)}
 .tile svg{transition:transform .4s}.tile:hover svg{transform:rotate(-8deg) scale(1.12)}
 .opts span{transition:background .2s,border-color .2s,transform .15s}
 .opts input:checked+span{animation:pop .3s ease}
@@ -224,69 +224,8 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 8px 24px -18px #4a
    <ul class="up" style="--d:.36s"><li>Free 3D design</li><li>Transparent, itemised quote</li><li>In-house execution</li><li>After-installation service</li></ul>
    <div class="cta up" style="--d:.48s"><a class="btn gold" href="#plan">Plan my home</a><a class="btn ghost" href="#rooms">See designs</a></div>
   </div>
-  <div class="scene" id="scene" aria-label="Illustration of a finished living room with an arched window and a glowing pooja niche" role="img">
-   <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
-    <defs>
-     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6cf"/><stop offset="1" stop-color="#ecd2b0"/></linearGradient>
-     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#f6b56a"/></linearGradient>
-     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9763f"/><stop offset="1" stop-color="#7e4419"/></linearGradient>
-     <radialGradient id="lampg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
-     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0bf5a"/><stop offset="1" stop-color="#b8650d"/></linearGradient>
-    </defs>
-    <rect width="600" height="500" fill="url(#wall)"/>
-    <!-- ceiling cove -->
-    <rect width="600" height="34" fill="#e9cfac"/><rect y="34" width="600" height="4" fill="#ffe2a8" opacity=".9"/>
-    <!-- fluted wall panel -->
-    <g opacity=".55">
-     <rect x="20" y="70" width="150" height="300" rx="4" fill="#d9b48a"/>
-     <g fill="#c99c6c"><rect x="32" y="70" width="6" height="300"/><rect x="52" y="70" width="6" height="300"/><rect x="72" y="70" width="6" height="300"/><rect x="92" y="70" width="6" height="300"/><rect x="112" y="70" width="6" height="300"/><rect x="132" y="70" width="6" height="300"/><rect x="152" y="70" width="6" height="300"/></g>
-    </g>
-    <!-- arched window -->
-    <path d="M220 330 V150 a90 90 0 0 1 180 0 V330 Z" fill="#8a4a1c"/>
-    <path d="M230 322 V152 a80 80 0 0 1 160 0 V322 Z" fill="url(#sky)"/>
-    <circle class="sun" cx="350" cy="170" r="26" fill="#fff1cf" opacity=".8"/>
-    <path d="M230 270 q40 -30 80 -6 t80 -10 V322 H230 Z" fill="#e89c52" opacity=".7"/>
-    <path d="M310 72 V322 M230 210 H390" stroke="#8a4a1c" stroke-width="6"/>
-    <!-- pooja niche -->
-    <g transform="translate(450 110)">
-     <path d="M0 170 V50 a55 55 0 0 1 110 0 V170 Z" fill="#6b3410"/>
-     <path d="M10 165 V54 a45 45 0 0 1 90 0 V165 Z" fill="#3a1a06"/>
-     <ellipse class="glow" cx="55" cy="105" rx="60" ry="70" fill="url(#lampg)"/>
-     <circle cx="55" cy="78" r="16" fill="none" stroke="url(#gold)" stroke-width="4"/>
-     <path d="M48 70 q7 -12 14 0 q-7 6 -14 0z" fill="url(#gold)"/>
-     <rect x="28" y="125" width="54" height="8" rx="3" fill="url(#gold)"/>
-     <path class="flame" d="M47 125 q8 -16 16 0z" fill="#ffcf6b"/><path class="flame f2" d="M51 125 q4 -9 8 0z" fill="#fff4c4"/>
-     <g fill="url(#gold)"><circle cx="20" cy="160" r="3"/><circle cx="35" cy="160" r="3"/><circle cx="55" cy="160" r="3"/><circle cx="75" cy="160" r="3"/><circle cx="90" cy="160" r="3"/></g>
-    </g>
-    <!-- floor -->
-    <g class="rays" opacity=".22"><path d="M240 170 L120 500 H330 Z" fill="#fff1cf"/><path d="M330 170 L300 500 H470 Z" fill="#fff1cf"/></g>
-    <rect y="370" width="600" height="130" fill="url(#floor)"/>
-    <g stroke="#6b3812" stroke-width="2" opacity=".5"><path d="M0 410 H600 M0 455 H600"/><path d="M120 370 L80 500 M300 370 V500 M480 370 L520 500"/></g>
-    <!-- rug -->
-    <ellipse cx="300" cy="440" rx="210" ry="38" fill="#f1dcc0"/><ellipse cx="300" cy="440" rx="180" ry="28" fill="none" stroke="#c27211" stroke-width="3" opacity=".6"/>
-    <!-- lamp -->
-    <ellipse cx="88" cy="190" rx="70" ry="70" fill="url(#lampg)" class="glow"/>
-    <path d="M60 170 h56 l-12 -40 h-32 z" fill="#f3d7a8"/><rect x="86" y="170" width="4" height="200" fill="#5a2a0a"/><ellipse cx="88" cy="372" rx="26" ry="6" fill="#5a2a0a"/>
-    <!-- sofa -->
-    <g>
-     <ellipse cx="300" cy="420" rx="200" ry="14" fill="#3a1a06" opacity=".35"/>
-     <rect x="120" y="300" width="360" height="70" rx="22" fill="#a0521c"/>
-     <rect x="135" y="290" width="330" height="62" rx="20" fill="#c06a2a"/>
-     <rect x="100" y="330" width="60" height="78" rx="20" fill="#8e4614"/><rect x="440" y="330" width="60" height="78" rx="20" fill="#8e4614"/>
-     <rect x="150" y="350" width="300" height="50" rx="14" fill="#b65f22"/>
-     <rect x="150" y="350" width="300" height="8" rx="4" fill="#d98a48" opacity=".6"/>
-     <rect x="180" y="300" width="70" height="52" rx="14" fill="#f2c27a"/><rect x="350" y="300" width="70" height="52" rx="14" fill="#e9d2b0"/>
-     <rect x="128" y="404" width="10" height="16" fill="#3a1a06"/><rect x="462" y="404" width="10" height="16" fill="#3a1a06"/>
-    </g>
-    <!-- plant -->
-    <g transform="translate(520 300)">
-     <path d="M0 70 h44 l-6 50 h-32z" fill="#e9d2b0"/>
-     <g fill="#5c7a3a"><ellipse cx="22" cy="40" rx="10" ry="34" transform="rotate(-20 22 40)"/><ellipse cx="22" cy="36" rx="9" ry="38"/><ellipse cx="22" cy="40" rx="10" ry="34" transform="rotate(22 22 40)"/></g>
-    </g>
-    <g class="dust" fill="#ffd27a">
-     <circle cx="120" cy="420" r="2.5"/><circle cx="200" cy="460" r="2"/><circle cx="280" cy="440" r="3"/><circle cx="360" cy="470" r="2"/><circle cx="430" cy="430" r="2.5"/><circle cx="505" cy="455" r="2"/><circle cx="160" cy="480" r="1.8"/><circle cx="470" cy="485" r="1.8"/><circle cx="320" cy="490" r="2.2"/><circle cx="60" cy="470" r="2"/>
-    </g>
-   </svg>
+  <div class="scene" id="scene">
+   <img src="https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1000" srcset="https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=720&h=600 720w, https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1000 1200w" sizes="(max-width:980px) 92vw, 52vw" alt="Finished contemporary living room with sofa, TV unit and warm lighting" fetchpriority="high">
   </div>
  </div>
 </section>
@@ -416,16 +355,17 @@ const why=[
 ];
 $('why').innerHTML=why.map(([i,t,d])=>`<div class="tile">${i}<h3>${t}</h3><p>${d}</p></div>`).join('');
 
-/* room illustrations */
-const base=(inner,wall='#f4e2c8')=>`<svg viewBox="0 0 400 300" role="img"><rect width="400" height="300" fill="${wall}"/><rect y="230" width="400" height="70" fill="#b8763f"/><path d="M0 262H400" stroke="#8a4f22" stroke-width="2" opacity=".5"/>${inner}</svg>`;
-const art={
- kitchen:base(`<rect x="40" y="40" width="320" height="70" rx="6" fill="#7e3d10"/><g fill="#9a5222"><rect x="48" y="48" width="72" height="54" rx="4"/><rect x="128" y="48" width="72" height="54" rx="4"/><rect x="208" y="48" width="72" height="54" rx="4"/><rect x="288" y="48" width="64" height="54" rx="4"/></g><rect x="40" y="150" width="320" height="10" fill="#e8d7bd"/><rect x="40" y="160" width="320" height="72" fill="#5a2a0a"/><g fill="#7a3c12"><rect x="48" y="168" width="96" height="56" rx="4"/><rect x="152" y="168" width="96" height="56" rx="4"/><rect x="256" y="168" width="96" height="56" rx="4"/></g><g stroke="#f0bf5a" stroke-width="3"><path d="M84 196h24M188 196h24M292 196h24"/></g><rect x="230" y="120" width="70" height="30" rx="4" fill="#2b1405"/><circle cx="250" cy="146" r="6" fill="#c27211"/><circle cx="280" cy="146" r="6" fill="#c27211"/>`),
- wardrobe:base(`<rect x="70" y="30" width="260" height="200" rx="6" fill="#6b3410"/><g fill="#a2602c"><rect x="80" y="40" width="58" height="182" rx="4"/><rect x="144" y="40" width="58" height="182" rx="4"/></g><rect x="208" y="40" width="112" height="182" rx="4" fill="#e9dccb"/><path d="M214 46h100v170H214z" fill="#cfe3ea" opacity=".6"/><g stroke="#f0bf5a" stroke-width="4" stroke-linecap="round"><path d="M132 110v30M150 110v30"/></g>`),
- living:base(`<rect x="60" y="40" width="280" height="130" rx="6" fill="#d9b48a"/><rect x="130" y="62" width="140" height="80" rx="4" fill="#2b1405"/><rect x="80" y="180" width="240" height="40" rx="6" fill="#6b3410"/><g fill="#9a5222"><rect x="90" y="188" width="70" height="24" rx="3"/><rect x="240" y="188" width="70" height="24" rx="3"/></g><path d="M60 40h18v130H60zM322 40h18v130h-18z" fill="#c99c6c"/>`),
- bedroom:base(`<rect x="90" y="70" width="220" height="90" rx="12" fill="#8e4614"/><rect x="80" y="150" width="240" height="70" rx="10" fill="#f3e3cc"/><rect x="80" y="150" width="240" height="22" rx="10" fill="#e3c39a"/><rect x="110" y="128" width="70" height="30" rx="10" fill="#fff"/><rect x="220" y="128" width="70" height="30" rx="10" fill="#fff"/><rect x="30" y="170" width="40" height="50" rx="4" fill="#6b3410"/><ellipse cx="50" cy="140" rx="16" ry="20" fill="#ffd27a" opacity=".8"/>`,'#efdcc6'),
- pooja:base(`<path d="M140 230V100a60 60 0 0 1 120 0v130z" fill="#6b3410"/><path d="M152 222V104a48 48 0 0 1 96 0v118z" fill="#3a1a06"/><ellipse cx="200" cy="150" rx="60" ry="70" fill="#ffd27a" opacity=".35"/><circle cx="200" cy="120" r="18" fill="none" stroke="#f0bf5a" stroke-width="4"/><rect x="170" y="180" width="60" height="8" rx="3" fill="#f0bf5a"/><path d="M192 180q8-18 16 0z" fill="#ffcf6b"/><g fill="#c27211"><circle cx="110" cy="70" r="5"/><circle cx="290" cy="70" r="5"/></g>`,'#f6e4cc'),
- ceiling:base(`<rect width="400" height="60" fill="#efe0cb"/><rect x="60" y="30" width="280" height="60" rx="6" fill="#fff6e8"/><rect x="60" y="86" width="280" height="4" fill="#ffd27a"/><g fill="#fff3c9"><circle cx="110" cy="60" r="6"/><circle cx="170" cy="60" r="6"/><circle cx="230" cy="60" r="6"/><circle cx="290" cy="60" r="6"/></g><path d="M200 90v40" stroke="#5a2a0a" stroke-width="2"/><path d="M180 130h40l-8 20h-24z" fill="#c27211"/><ellipse cx="200" cy="180" rx="90" ry="40" fill="#ffd27a" opacity=".25"/>`,'#f2e1cb')
+/* room photos — free-to-use images from Pexels (pexels.com/license) */
+const px=(i,w,h)=>`https://images.pexels.com/photos/${i}/pexels-photo-${i}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`;
+const pics={
+ kitchen:[3926542,'Blue modular kitchen with white backsplash'],
+ wardrobe:[6585745,'Walk-in wardrobe with wooden shelves'],
+ living:[3423817,'Living room with wall-mounted TV unit'],
+ bedroom:[31737843,'Modern master bedroom with warm lighting'],
+ pooja:[37091429,'Home pooja altar with brass lamps'],
+ ceiling:[31737858,'Living room with false ceiling lighting']
 };
+const art=k=>{const [i,d]=pics[k];return `<img src="${px(i,800,600)}" srcset="${px(i,560,420)} 560w, ${px(i,800,600)} 800w" sizes="(max-width:640px) 92vw, 30vw" alt="${d}" loading="lazy" width="800" height="600">`;};
 const rooms=[
  {k:'kitchen',s:'kit',c:'Kitchen',t:'Modular kitchens',d:'L-shape, U-shape, parallel and island layouts with soft-close hardware.'},
  {k:'wardrobe',s:'ward',c:'Bedroom',t:'Wardrobes',d:'Sliding and hinged wardrobes, lofts and walk-ins with smart internals.'},
@@ -439,7 +379,7 @@ let cat='All';
 const drawRooms=()=>{
  $('tabs').innerHTML=cats.map(c=>`<button class="tab" role="tab" aria-selected="${c===cat}" data-c="${c}">${c}</button>`).join('');
  const on=new Set([...document.querySelectorAll('[name=scope]:checked')].map(i=>i.value));
- $('roomgrid').innerHTML=rooms.filter(r=>cat==='All'||r.c===cat).map(r=>`<article class="room">${art[r.k]}<div><h3>${r.t}</h3><p>${r.d}</p><button type="button" class="add" data-s="${r.s}" aria-pressed="${on.has(r.s)}">${on.has(r.s)?'✓ Added to my plan':'+ Add to my plan'}</button></div></article>`).join('');
+ $('roomgrid').innerHTML=rooms.filter(r=>cat==='All'||r.c===cat).map(r=>`<article class="room">${art(r.k)}<div><h3>${r.t}</h3><p>${r.d}</p><button type="button" class="add" data-s="${r.s}" aria-pressed="${on.has(r.s)}">${on.has(r.s)?'✓ Added to my plan':'+ Add to my plan'}</button></div></article>`).join('');
 };
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cat=b.dataset.c;drawRooms();}});
 $('roomgrid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const cb=document.querySelector(`[name=scope][value="${b.dataset.s}"]`);if(cb){cb.checked=!cb.checked;update();drawRooms();}});
