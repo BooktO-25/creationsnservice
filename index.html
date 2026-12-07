@@ -126,6 +126,12 @@ footer{background:#2b1405;color:#e9d6bd;padding:48px max(5vw,16px) 28px}
 footer h3{color:#f3c26b;font-size:18px}footer a{display:block;text-decoration:none;color:#d8bf9f;margin-bottom:6px}
 footer .logo{background:#fffaf3;border-radius:16px;padding:12px;max-width:240px}
 footer .logo img{width:100%;display:block}
+footer a.soc{display:flex;align-items:center;gap:8px}footer a.soc svg{width:18px;height:18px}footer a.soc:hover{color:#f3c26b}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.socials a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;color:var(--brown);font-weight:500;transition:transform .2s,background .2s,color .2s}
+.socials a svg{width:18px;height:18px}
+.socials a:first-child:hover{background:#0a66c2;color:#fff;border-color:#0a66c2;transform:translateY(-2px)}
+.socials a:last-child:hover{background:#ff0000;color:#fff;border-color:#ff0000;transform:translateY(-2px)}
 .copy{max-width:1240px;margin:28px auto 0;padding-top:18px;border-top:1px solid #4a2a12;font-size:13px;color:#b89b78}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px -6px #0006}
 .wa svg{width:30px;height:30px}
@@ -193,6 +199,8 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 8px 24px -18px #4a
  .dust{display:none}.flow li::after{transform:none!important}.flow li::before{transform:none!important}
 }
 </style>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
 </head>
 <body>
 <header>
@@ -368,6 +376,7 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 8px 24px -18px #4a
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg><span><b>Email</b><br>hello@gcreations.in</span></div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><b>Visit our studio</b><br>Studio address, City, Andhra Pradesh</span></div>
    </div>
+   <div class="socials"><a href="https://www.linkedin.com/in/gcreationsandservice-interior-company-1438a7452/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a><a href="https://youtube.com/@gcreationsandservice" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg><span>YouTube</span></a></div>
    <p class="note">Phone, email and address are sample details for this draft.</p>
   </div>
   <div class="panel cta-card">
@@ -384,7 +393,7 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 8px 24px -18px #4a
   <div><div class="logo"><img src="assets/logo.png" alt="G Creations &amp; Service"></div><p style="margin-top:14px;font-size:15px">Complete home interiors — designed, built and installed with care.</p></div>
   <div><h3>Designs</h3><a href="#rooms">Modular kitchens</a><a href="#rooms">Wardrobes</a><a href="#rooms">Living rooms</a><a href="#rooms">Pooja units</a></div>
   <div><h3>Company</h3><a href="#process">How it works</a><a href="#plan">Plan your home</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
-  <div><h3>Follow us</h3><a href="https://www.instagram.com/">Instagram</a><a href="https://www.facebook.com/">Facebook</a><a href="https://www.youtube.com/">YouTube</a></div>
+  <div><h3>Follow us</h3><a class="soc" href="https://www.linkedin.com/in/gcreationsandservice-interior-company-1438a7452/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a class="soc" href="https://youtube.com/@gcreationsandservice" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>YouTube</a></div>
  </div>
  <div class="copy">© <span id="yr"></span> G Creations &amp; Service. All rights reserved.</div>
 </footer>
