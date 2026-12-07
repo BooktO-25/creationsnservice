@@ -70,7 +70,7 @@ export function Contact() {
               <a href={LINKEDIN} target="_blank" rel="noopener noreferrer"><LinkedInIcon /><span>LinkedIn</span></a>
               <a href={YOUTUBE} target="_blank" rel="noopener noreferrer"><YouTubeIcon /><span>YouTube</span></a>
             </div>
-            <p className="note">Phone, email and address are sample details for this draft.</p>
+            <p className="note">Email and address are sample details for this draft.</p>
           </div>
           <div className="panel cta-card">
             <h3>Prefer to talk first?</h3>
